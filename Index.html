@@ -300,6 +300,13 @@ body.closedday:not(.admin) section[data-p=order] .receipt,body.closedday section
 .histhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}.histhead h3{margin:0}
 .histctl{display:flex;gap:8px;align-items:center}.histctl input{width:auto;min-height:40px}.histctl button{min-height:40px}
 .histsum{font-size:14px;color:var(--mute);margin:4px 0 6px}.histsum b{color:var(--ink)}
+@media(max-width:600px){.skins{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.skin .pv{height:64px;font-size:15px;padding:8px}.skin .pv i{width:20px;height:20px;right:8px;top:8px}.skin .tx{padding:8px 10px;font-size:14px}.skin .tx small,.skin .inuse{display:none}}
+.setcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:18px;align-items:start}
+.setcards .card{display:flex;flex-direction:column;gap:2px}
+small.sub{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
+.inrow{display:flex;gap:8px}.inrow input{flex:1;min-width:0}.inrow button{flex:none}
+.cardfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}.cardfoot button.link{margin-top:0}
+.pw2{margin-top:6px}
 .modalwrap{position:fixed;inset:0;background:rgba(30,10,5,.5);display:grid;place-items:center;z-index:30;padding:16px}
 #modal{position:fixed;inset:0;background:rgba(30,10,5,.5);display:grid;place-items:center;z-index:30;padding:16px}
 #modal .card{max-width:420px;width:100%}
@@ -487,39 +494,34 @@ body.closedday:not(.admin) section[data-p=order] .receipt,body.closedday section
   </div>
 </section>
 <section data-p="set">
-  <div class="grid setgrid">
-    <div class="card">
-      <h3>版型 <small style="font-weight:500;color:var(--mute);font-size:13px">選了之後，所有人的畫面都會換</small></h3>
-      <div class="skins" id="skins"></div>
-    </div>
-    <div class="side" style="position:static">
+  <div class="card">
+    <h3>版型 <small class="sub">選了之後，所有人的畫面都會換</small></h3>
+    <div class="skins" id="skins"></div>
+  </div>
+  <div class="setcards">
     <div class="card">
       <h3>內控密碼</h3>
       <div class="swrow"><span><b id="pwState"></b><small id="pwHint"></small></span><button class="switch" id="pwToggle" role="switch" aria-label="密碼保護"></button></div>
-      <div class="pw2" style="margin-top:6px"><div><label class="lbl" for="newPw">新密碼（至少 4 字）</label><input id="newPw" type="password" autocomplete="new-password"></div><div><label class="lbl" for="newPw2">再輸入一次</label><input id="newPw2" type="password" autocomplete="new-password"></div></div>
-      <div class="btns"><button class="pri" id="pwSave">更新密碼</button></div>
-      <button class="link" id="logout">登出內控</button>
+      <div class="pw2"><div><label class="lbl" for="newPw">新密碼（至少 4 字）</label><input id="newPw" type="password" autocomplete="new-password"></div><div><label class="lbl" for="newPw2">再輸入一次</label><input id="newPw2" type="password" autocomplete="new-password"></div></div>
+      <div class="cardfoot"><button class="link" id="logout">登出內控</button><button class="pri" id="pwSave">更新密碼</button></div>
     </div>
     <div class="card">
-      <h3>畫面來源（免部署更新）</h3>
-      <p style="margin:0 0 6px;font-size:13px;color:var(--mute)">填入 GitHub 上 Index.html 的原始檔網址後，畫面改版不用再重新部署。留空則使用 Apps Script 裡的 Index。</p>
-      <input id="uiUrl" placeholder="https://raw.githubusercontent.com/帳號/儲存庫/main/Index.html">
-      <div class="btns"><button class="pri" id="uiSave">儲存網址</button><button id="uiRefresh">立即更新畫面</button></div>
-    </div>
-    <div class="card">
-      <h3>送餐說明</h3>
-      <p style="margin:0 0 6px;font-size:13px;color:var(--mute)">會加在「給店家」清單的最後一行</p>
-      <input id="delivIn" maxlength="80" placeholder="例：請於中午 12:00 送至棒球路警衛室">
-      <div class="btns"><button class="pri" id="delivSave">儲存送餐說明</button></div>
+      <h3>送餐說明 <small class="sub">加在「給店家」清單最後一行</small></h3>
+      <label class="lbl" for="delivIn">說明文字</label>
+      <div class="inrow"><input id="delivIn" maxlength="80" placeholder="例：請於中午 12:00 送至棒球路警衛室"><button class="pri" id="delivSave">儲存</button></div>
     </div>
     <div class="card">
       <h3>菜單照片辨識</h3>
       <div class="swrow"><span><b id="aiState"></b><small id="aiHint"></small></span></div>
       <label class="lbl" for="aiKey">Gemini API 金鑰</label>
-      <input id="aiKey" type="password" autocomplete="off" placeholder="貼上金鑰（AQ. 或 AIza 開頭）">
-      <div class="btns"><button class="pri" id="aiSave">儲存金鑰</button><button id="aiClear">移除</button></div>
-      <p style="margin:12px 0 0;font-size:13px;color:var(--mute)">到 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--red)">Google AI Studio</a> 用 Google 帳號登入，按「Create API key」即可取得，有免費額度。</p>
+      <div class="inrow"><input id="aiKey" type="password" autocomplete="off" placeholder="貼上金鑰（AQ. 或 AIza 開頭）"><button class="pri" id="aiSave">儲存</button></div>
+      <div class="cardfoot"><small class="sub" style="margin:0">到 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--red)">Google AI Studio</a> 按「Create API key」取得，有免費額度</small><button id="aiClear" class="mini">移除金鑰</button></div>
     </div>
+    <div class="card">
+      <h3>畫面來源 <small class="sub">免部署更新</small></h3>
+      <label class="lbl" for="uiUrl">GitHub 上 Index.html 的原始檔網址（留空則用 Apps Script 裡的 Index）</label>
+      <div class="inrow"><input id="uiUrl" placeholder="https://raw.githubusercontent.com/帳號/儲存庫/main/Index.html"><button class="pri" id="uiSave">儲存</button></div>
+      <div class="cardfoot"><small class="sub" style="margin:0">畫面會暫存 30 分鐘；想馬上看到新版請按右邊</small><button id="uiRefresh">立即更新畫面</button></div>
     </div>
   </div>
 </section>
@@ -825,7 +827,7 @@ function renderSet(){
   if(S.pw&&document.activeElement!==$('#uiUrl'))$('#uiUrl').value=st().uiUrl||'';
   if(S.pw&&document.activeElement!==$('#delivIn'))$('#delivIn').value=st().delivery==null?'':st().delivery;
   if(!S.pw)return;var a=st().auth||{},cur=document.documentElement.dataset.skin;
-  $('#skins').innerHTML=SKINS.map(function(k){return'<button class="skin sk-'+k.id+'" data-skin="'+k.id+'" aria-pressed="'+(cur===k.id)+'"><span class="pv">'+k.name+'<i></i></span><span class="tx"><b>'+k.name+(cur===k.id?'・使用中':'')+'</b><small>'+k.mood+'</small></span></button>'}).join('');
+  $('#skins').innerHTML=SKINS.map(function(k){return'<button class="skin sk-'+k.id+'" data-skin="'+k.id+'" aria-pressed="'+(cur===k.id)+'"><span class="pv">'+k.name+'<i></i></span><span class="tx"><b>'+k.name+(cur===k.id?'<span class="inuse">・使用中</span>':'')+'</b><small>'+k.mood+'</small></span></button>'}).join('');
   $('#pwToggle').setAttribute('aria-checked',!a.off);
   $('#pwState').textContent=a.off?'密碼保護：關閉':'密碼保護：開啟';
   $('#pwHint').textContent=a.off?'知道內控網址的人都能進入。要重新開啟，請在下方設定新密碼。':(a.usingDefault?'還在用預設密碼 1234，建議馬上修改。':'需要密碼才能進入內控頁。');
